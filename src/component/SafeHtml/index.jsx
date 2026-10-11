@@ -6,6 +6,7 @@ const SafeHtml = ({ html = "", className }) => {
     () =>
       DOMPurify.sanitize(String(html), {
         USE_PROFILES: { html: true },
+        SANITIZE_NAMED_PROPS: true,
         FORBID_TAGS: ["script", "iframe", "object", "embed", "form"],
         FORBID_ATTR: ["style"],
       }),

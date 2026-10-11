@@ -7,6 +7,8 @@
 
 :root {
   color-scheme: light;
+
+  /* ── Neutral Foundation ── */
   --bg-base: #f5f7fa;
   --bg-elevated: #ffffff;
   --bg-subtle: #f8fafc;
@@ -15,36 +17,105 @@
   --text-tertiary: #6b7280;
   --text-muted: #9ca3af;
   --text-inverse: #ffffff;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-default: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 23, 42, 0.18);
+
+  /* ── Borders ── */
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-default: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.17);
+  --glass-border-light: rgba(255, 255, 255, 0.62);
+  --glass-border-dark: rgba(15, 23, 42, 0.08);
+
+  /* ── Brand ── */
   --brand-primary: #008874;
   --brand-primary-hover: #007a68;
   --brand-primary-active: #006b5c;
+  --action-primary: #007a68;
+  --action-primary-hover: #006b5c;
+  --action-primary-active: #005f52;
   --brand-primary-soft: #e8f6f2;
   --brand-primary-foreground: #ffffff;
   --brand-primary-foreground-muted: #e3f7ee;
   --brand-primary-foreground-subtle: rgba(255, 255, 255, 0.15);
   --focus-ring: rgba(0, 136, 116, 0.28);
+
+  /* ── Legacy Glass Aliases (keep existing references working) ── */
   --glass-1-bg: rgba(255, 255, 255, 0.82);
   --glass-1-border: rgba(255, 255, 255, 0.56);
   --glass-2-bg: rgba(255, 255, 255, 0.76);
   --glass-2-border: rgba(255, 255, 255, 0.64);
   --glass-3-bg: rgba(255, 255, 255, 0.86);
   --glass-3-border: rgba(255, 255, 255, 0.72);
+  --glass-1-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --glass-2-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --glass-3-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+
+  /* ── Liquid Glass Tiers ── */
+  --glass-soft-bg: rgba(255, 255, 255, 0.66);
+  --glass-soft-border: rgba(255, 255, 255, 0.52);
+  --glass-soft-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  --glass-floating-bg: rgba(255, 255, 255, 0.74);
+  --glass-floating-border: rgba(255, 255, 255, 0.66);
+  --glass-floating-shadow: 0 10px 36px rgba(15, 23, 42, 0.09),
+    0 2px 8px rgba(0, 136, 116, 0.04);
+
+  --glass-overlay-bg: rgba(255, 255, 255, 0.84);
+  --glass-overlay-border: rgba(255, 255, 255, 0.72);
+  --glass-overlay-shadow: 0 18px 52px rgba(15, 23, 42, 0.14);
+
+  /* ── Specular Highlight ── */
+  --glass-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.04)
+  );
+
+  /* ── Premium Product Surface (NOT heavy glass) ── */
+  --surface-product: rgba(255, 255, 255, 0.88);
+  --surface-product-hover: rgba(255, 255, 255, 0.96);
+  --product-border: rgba(15, 23, 42, 0.07);
+  --product-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --product-shadow-hover: 0 8px 28px rgba(15, 23, 42, 0.09),
+    0 2px 8px rgba(0, 136, 116, 0.03);
+
+  /* ── Overlay ── */
   --overlay-bg: rgba(15, 23, 42, 0.3);
+
+  /* ── Radius System ── */
+  --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* ── Shadow System ── */
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.12);
-  --glass-1-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  --glass-2-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
-  --glass-3-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+
+  /* ── Spacing Scale ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Motion ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+
+  /* ── Semantic Aliases ── */
   --color-bg: var(--bg-base);
   --color-surface: var(--bg-elevated);
   --color-surface-soft: var(--bg-subtle);
@@ -54,8 +125,11 @@
   --color-border: var(--border-default);
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
+  --color-action: var(--action-primary);
+  --color-action-hover: var(--action-primary-hover);
+  --color-action-active: var(--action-primary-active);
   --color-success: #18794e;
-  --color-danger: #d64545;
+  --color-danger: #b42318;
   --color-warning: #ffc107;
   --color-info: #2563eb;
   --color-danger-deep: #991b1b;
@@ -99,6 +173,7 @@ textarea {
 }
 
 .phone-loading-placeholder {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
   background: var(--border-default);
   border-radius: var(--radius-sm);
   display: inline-block;
@@ -115,7 +190,8 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
 }
 
 * {
@@ -191,15 +267,18 @@ body {
   text-transform: uppercase;
   display: inline-block;
   padding: 16px 30px 17px;
-  background: map.get($theme-colors, "main");
+  background: var(--color-action);
   border: none;
+  border-radius: var(--radius-control);
   cursor: pointer;
   height: 100%;
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  transition: background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    transform var(--duration-fast) ease;
 
   &:hover:not(:disabled) {
-    background: #007a68;
-    box-shadow: 0 8px 18px rgba(0, 136, 116, 0.2);
+    background: var(--color-action-hover);
+    box-shadow: 0 8px 18px rgba(0, 136, 116, 0.18);
   }
 
   &:active:not(:disabled) {
@@ -207,12 +286,13 @@ body {
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(0, 136, 116, 0.25);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
   }
 
   &:disabled {
     cursor: not-allowed;
+    opacity: 0.55;
   }
 }
 .pl-r-10 {
@@ -326,18 +406,59 @@ textarea {
 }
 
 .error {
-  color: red;
+  color: var(--color-danger);
   font-size: 12px;
-  margin-top: 5px;
+  margin-top: var(--space-1);
   display: block;
   text-align: left;
-  margin-left: 10px;
-  margin-bottom: 10px;
+  margin-left: var(--space-2);
+  margin-bottom: var(--space-2);
   font-weight: 500;
   text-transform: capitalize;
-  letter-spacing: 1px;
-  font-family: "Be Vietnam Pro";
-  font-style: normal;
-  font-weight: 500;
-  line-height: 15px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* ── Skeleton animation ── */
+.skeleton-pulse {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* ── Route loading / error utilities ── */
+.route-error-state {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+  min-height: 420px;
+  padding: var(--space-12) var(--space-4);
+  text-align: center;
+
+  strong {
+    color: var(--color-heading);
+    font-size: 18px;
+  }
+
+  button {
+    background: var(--color-action);
+    border: 0;
+    border-radius: var(--radius-control);
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 0 var(--space-5);
+  }
 }

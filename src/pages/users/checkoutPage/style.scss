@@ -30,15 +30,16 @@
 }
 
 .checkout__saved-address {
-  background: var(--glass-1-bg);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface-product);
+  border: 1px solid var(--product-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--product-shadow);
   box-sizing: border-box;
   display: grid;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: var(--space-5);
   max-width: 100%;
-  padding: 14px;
+  padding: var(--space-4);
 
   > label {
     color: map.get($theme-colors, "bold-text");
@@ -63,27 +64,35 @@
   }
 
   button {
-    background: #ffffff;
-    border: 1px solid #b7ddd7;
+    background: var(--color-surface);
+    border: 1px solid var(--brand-primary-soft);
     border-radius: var(--radius-control);
-    color: map.get($theme-colors, "main");
+    color: var(--color-action);
     cursor: pointer;
     font-weight: 700;
     min-height: 42px;
     padding: 0 14px;
     white-space: nowrap;
+    transition: background-color var(--duration-base) ease,
+      border-color var(--duration-base) ease;
+
+    &:hover {
+      background: var(--brand-primary-soft);
+      border-color: var(--color-action);
+    }
   }
 }
 
 .checkout__order {
   box-sizing: border-box;
-  background: var(--glass-1-bg);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface-product);
+  border: 1px solid var(--product-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--product-shadow);
   max-width: 100%;
-  padding: 40px;
-  padding-top: 30px;
-  margin-left: 40px;
+  padding: var(--space-10);
+  padding-top: var(--space-8);
+  margin-left: var(--space-10);
 
   @include Responsive($TABLET_DEVICE) {
     margin-left: 0px;
@@ -183,15 +192,22 @@
   }
 
   button {
-    background: #ffffff;
-    border: 1px solid #b7ddd7;
+    background: var(--color-surface);
+    border: 1px solid var(--brand-primary-soft);
     border-radius: var(--radius-control);
-    color: map.get($theme-colors, "main");
+    color: var(--color-action);
     cursor: pointer;
     font-weight: 700;
     min-height: 42px;
     padding: 0 14px;
     white-space: nowrap;
+    transition: background-color var(--duration-base) ease,
+      border-color var(--duration-base) ease;
+
+    &:hover:not(:disabled) {
+      background: var(--brand-primary-soft);
+      border-color: var(--color-action);
+    }
 
     &:disabled {
       cursor: not-allowed;
@@ -248,7 +264,7 @@
     }
 
     input[type="radio"] {
-      accent-color: map.get($theme-colors, "main");
+      accent-color: var(--color-primary);
       cursor: pointer;
       height: 20px;
       margin: 0;

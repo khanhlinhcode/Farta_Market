@@ -159,7 +159,8 @@
     font-weight: 700;
     height: 24px;
     padding: 0 9px;
-    transition: background 0.15s, color 0.15s;
+    transition: background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
 
     &:hover {
       background: var(--color-surface-soft);
@@ -206,7 +207,7 @@
         text-transform: uppercase;
         font-weight: 800;
         letter-spacing: 0;
-        transition: all 0.3s;
+        transition: color var(--duration-base) ease;
         padding: 8px 0;
         display: block;
       }
@@ -226,20 +227,19 @@
     }
 
     .header__menu__dropdown {
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      backdrop-filter: blur(18px) saturate(135%);
-      background: var(--glass-2-bg);
-      border: 1px solid var(--glass-2-border);
+      background: var(--glass-floating-bg);
+      border: 1px solid var(--glass-floating-border);
       border-radius: var(--radius-md);
       display: block;
       position: absolute;
       width: 180px;
       z-index: 9;
       padding: 8px 0;
-      transition: all 0.3s;
+      transition: opacity var(--duration-base) ease,
+        visibility var(--duration-base) ease;
       opacity: 0;
       visibility: hidden;
-      box-shadow: var(--glass-2-shadow);
+      box-shadow: var(--glass-floating-shadow);
 
       li {
         a {
@@ -293,7 +293,7 @@
   font-size: 13px;
   line-height: 1;
   text-decoration: none;
-  transition: background 0.15s;
+  transition: background-color var(--duration-fast) ease;
 
   &:hover {
     background: var(--color-surface-soft);
@@ -384,7 +384,7 @@
     top: 50px;
     width: 100%;
     opacity: 1;
-    transition: all 0.3s;
+    transition: opacity var(--duration-base) ease;
 
     li {
       list-style: none;
@@ -568,8 +568,9 @@
         cursor: pointer;
         justify-content: center;
         min-height: 44px;
-        transition: background 0.2s ease, box-shadow 0.2s ease,
-          transform 0.15s ease;
+        transition: background-color var(--duration-base) ease,
+          box-shadow var(--duration-base) ease,
+          transform var(--duration-fast) ease;
         border-radius: var(--radius-control);
 
         &:hover {

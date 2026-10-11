@@ -4,10 +4,14 @@
 .breadcrumb {
   display: flex;
   align-items: center;
-  padding: 45px 0px 40px;
+  padding: var(--space-10) 0 var(--space-8);
   justify-content: center;
   line-height: 30px;
-  background: var(--brand-primary-active);
+  background: linear-gradient(
+    135deg,
+    var(--brand-primary-active) 0%,
+    #005c50 100%
+  );
   text-align: center;
 
   .breadcrumb__text {

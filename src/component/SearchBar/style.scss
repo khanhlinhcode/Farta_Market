@@ -15,12 +15,12 @@
 }
 
 .search-bar__dropdown {
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  backdrop-filter: blur(18px) saturate(135%);
-  background: var(--glass-2-bg);
-  border: 1px solid var(--glass-2-border);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  background: var(--glass-floating-bg);
+  border: 1px solid var(--glass-floating-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-2-shadow);
+  box-shadow: var(--glass-floating-shadow);
   overflow: hidden;
   left: 0;
   position: absolute;

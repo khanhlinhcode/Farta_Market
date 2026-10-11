@@ -129,6 +129,125 @@ for (const viewport of [
   });
 }
 
+for (const viewport of [
+  { width: 320, height: 740 },
+  { width: 390, height: 844 },
+]) {
+  test(`mobile chat and primary controls stay accessible at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+
+    for (const route of [
+      { path: "/", target: ".categories_slider_item" },
+      { path: "/san-pham", target: ".product-grid .featured__item__primary-link" },
+      { path: "/dang-nhap", target: ".user-login__submit" },
+    ]) {
+      await page.goto(route.path);
+      await expect(page.locator(route.target).first()).toBeVisible();
+
+      const bubbleBox = await page.getByTestId("chat-bubble").boundingBox();
+      const visibleControlBoxes = await page
+        .locator(".site-shell__content a, .site-shell__content button, .site-shell__content input, .site-shell__content textarea, .site-shell__content select")
+        .evaluateAll((elements) =>
+          elements
+            .map((element) => {
+              const box = element.getBoundingClientRect();
+              const styles = getComputedStyle(element);
+              return {
+                x: box.x,
+                y: box.y,
+                width: box.width,
+                height: box.height,
+                display: styles.display,
+                visibility: styles.visibility,
+              };
+            })
+            .filter(
+              (box) =>
+                box.display !== "none" &&
+                box.visibility !== "hidden" &&
+                box.width > 0 &&
+                box.height > 0 &&
+                box.x < window.innerWidth &&
+                box.x + box.width > 0 &&
+                box.y < window.innerHeight &&
+                box.y + box.height > 0
+            )
+        );
+
+      expect(bubbleBox).not.toBeNull();
+      expect(visibleControlBoxes.length).toBeGreaterThan(0);
+      for (const controlBox of visibleControlBoxes) {
+        expect(boxesOverlap(bubbleBox, controlBox)).toBe(false);
+      }
+      await expectNoHorizontalOverflow(page);
+    }
+
+    const loginTargets = page.locator(
+      ".user-login__tabs button, .user-login__password-toggle, .user-login__submit, .user-login__forgot, .user-login__back"
+    );
+    await expect(loginTargets).toHaveCount(6);
+    const loginTargetBoxes = await loginTargets.evaluateAll((elements) =>
+      elements.map((element) => {
+        const box = element.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      })
+    );
+    for (const box of loginTargetBoxes) {
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+
+    const submitColors = await page.locator(".user-login__submit").evaluate((element) => ({
+      foreground: getComputedStyle(element).color,
+      background: getComputedStyle(element).backgroundColor,
+    }));
+    expect(contrastRatio(submitColors.foreground, submitColors.background))
+      .toBeGreaterThanOrEqual(4.5);
+
+    await page.goto("/san-pham");
+    await page.locator(".product-filter-toggle").click();
+    await expect(page.locator("#product-filter-sidebar")).toBeVisible();
+    const filterButtons = page.locator("#product-filter-sidebar button:visible");
+    expect(await filterButtons.count()).toBeGreaterThan(0);
+    const filterButtonBoxes = await filterButtons.evaluateAll((elements) =>
+      elements.map((element) => {
+        const box = element.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      })
+    );
+    for (const box of filterButtonBoxes) {
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    await page.locator(".product-filter-mobile-header button").click();
+
+    await page.getByTestId("chat-bubble").click();
+    const chatPanel = page.locator(".chat-widget__panel");
+    const chatInput = chatPanel.locator("textarea");
+    const closeButton = chatPanel.locator(".chat-widget__close");
+    await expect(chatPanel).toBeVisible();
+    await expect(chatInput).toBeFocused();
+    const [panelBox, inputBox, closeBox] = await Promise.all([
+      chatPanel.boundingBox(),
+      chatInput.boundingBox(),
+      closeButton.boundingBox(),
+    ]);
+    expect(panelBox).not.toBeNull();
+    expect(inputBox).not.toBeNull();
+    expect(closeBox).not.toBeNull();
+    expect(panelBox.x).toBeGreaterThanOrEqual(0);
+    expect(panelBox.y).toBeGreaterThanOrEqual(0);
+    expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(viewport.width);
+    expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(viewport.height);
+    expect(inputBox.y + inputBox.height).toBeLessThanOrEqual(viewport.height);
+    expect(closeBox.width).toBeGreaterThanOrEqual(44);
+    expect(closeBox.height).toBeGreaterThanOrEqual(44);
+
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("chat-bubble")).toBeFocused();
+  });
+}
+
 test("storefront navigation, cards and chat adapt without overlap", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

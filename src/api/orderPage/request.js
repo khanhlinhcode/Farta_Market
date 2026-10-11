@@ -1,6 +1,11 @@
 import axios from "api/axios";
 
 export const postOrderAPI = async (data, idempotencyKey, analyticsToken) => {
+  await axios({
+    url: "/guest-checkout/binding",
+    method: "POST",
+  });
+
   return await axios({
     url: "/order",
     method: "POST",

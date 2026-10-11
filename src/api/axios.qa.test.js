@@ -29,6 +29,10 @@ beforeEach(() => {
   api.defaults.adapter = adapter;
 });
 
+it("QA: API requests retain the configured timeout", () => {
+  expect(api.defaults.timeout).toBe(20000);
+});
+
 it("QA: first mutation gets CSRF once, subsequent mutation reuses cookie", async () => {
   await api.post("/qa-mutation", {});
   await api.patch("/qa-mutation", {});
@@ -168,3 +172,23 @@ it("malformed cookie encoding is repaired rather than breaking every mutation", 
   await api.post("/qa-mutation", {});
   expect(csrfCalls()).toHaveLength(1);
 });
+
+it.each([401, 422, 429, 503])(
+  "QA: response errors preserve status and safe payload for caller mapping (%s)",
+  async (status) => {
+    adapter.mockImplementationOnce(async (config) => {
+      throw Object.assign(new Error("request failed"), {
+        code: status === 503 ? "ECONNABORTED" : "ERR_BAD_RESPONSE",
+        config,
+        response: {
+          status,
+          data: { message: "safe error" },
+        },
+      });
+    });
+
+    await expect(api.get("/qa-error")).rejects.toMatchObject({
+      response: { status, data: { message: "safe error" } },
+    });
+  }
+);

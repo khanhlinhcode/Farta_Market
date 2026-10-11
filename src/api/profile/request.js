@@ -10,7 +10,7 @@ export const getProfileAPI = async () => {
 export const updateProfileAPI = async (data) => {
   return await axios({
     url: "/profile",
-    method: "PUT",
+    method: "PATCH",
     data,
   });
 };
@@ -28,8 +28,8 @@ export const uploadProfileAvatarAPI = async (file) => {
 
 export const updateProfilePasswordAPI = async (data) => {
   return await axios({
-    url: "/profile/change-password",
-    method: "POST",
+    url: "/profile/password",
+    method: "PATCH",
     data,
   });
 };

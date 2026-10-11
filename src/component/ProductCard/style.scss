@@ -12,15 +12,25 @@
 }
 
 .featured__item {
-  background: var(--glass-1-bg);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface-product);
+  border: 1px solid var(--product-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--product-shadow);
   display: flex;
   flex-direction: column;
   height: calc(100% - 24px);
   margin-bottom: 24px;
   overflow: hidden;
   position: relative;
+  transition: box-shadow var(--duration-slow) var(--ease-out-expo),
+    border-color var(--duration-base) ease,
+    transform var(--duration-slow) var(--ease-out-expo);
+
+  &:hover {
+    border-color: var(--glass-border-light);
+    box-shadow: var(--product-shadow-hover);
+    transform: translateY(-3px);
+  }
 
   &:has(.featured__item__primary-link:focus-visible) {
     outline: 3px solid var(--focus-ring);
@@ -68,7 +78,9 @@
       opacity: 0.35;
       position: absolute;
       transform: scale(1.03);
-      transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+      transition: filter var(--duration-slow) ease,
+        opacity var(--duration-slow) ease,
+        transform var(--duration-slow) ease;
       width: 100%;
     }
 
@@ -86,7 +98,7 @@
       width: 100%;
       text-align: center;
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity var(--duration-base) ease;
       display: flex;
       justify-content: center;
       gap: 10px;
@@ -113,8 +125,9 @@
           height: 44px;
           justify-content: center;
           padding: 0;
-          transition: background 0.2s ease, border-color 0.2s ease,
-            color 0.2s ease;
+          transition: background-color var(--duration-base) ease,
+            border-color var(--duration-base) ease,
+            color var(--duration-base) ease;
           cursor: pointer !important;
           width: 44px;
 
@@ -127,8 +140,8 @@
           }
 
           &:hover:not(:disabled) {
-            background: var(--color-primary);
-            border-color: var(--color-primary);
+            background: var(--color-action);
+            border-color: var(--color-action);
             color: #ffffff;
           }
 
@@ -157,12 +170,13 @@
     }
 
     .featured__item__stock {
-      background: rgba(0, 136, 116, 0.92);
+      background: var(--color-action);
+      border-radius: var(--radius-xs);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       left: 10px;
-      padding: 6px 8px;
+      padding: 6px 10px;
       position: absolute;
       top: 10px;
       z-index: 3;
@@ -225,7 +239,7 @@
     }
 
     .featured__item__notice {
-      color: map.get($theme-colors, "main");
+      color: var(--color-action);
       font-size: 13px;
       font-weight: 700;
       margin-top: 8px;

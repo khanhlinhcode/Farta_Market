@@ -26,20 +26,22 @@
         gap: 10px;
         flex-wrap: wrap;
         .tag {
+          align-items: center;
           background: var(--color-surface-soft);
           border: 1px solid var(--border-subtle);
           border-radius: var(--radius-sm);
           font-size: 12px;
           color: #6f6f6f;
-          display: inline-block;
-          padding: 8px 25px 6px;
+          display: inline-flex;
+          min-height: 44px;
+          padding: 0 16px;
           cursor: pointer;
           margin-bottom: 0;
 
           &:hover,
           &:active,
           &.active {
-            background: map.get($theme-colors, "main");
+            background: var(--color-action);
             color: #ffffff;
           }
         }
@@ -48,17 +50,21 @@
         list-style: none;
 
         button {
+          align-items: center;
           border: none;
           cursor: pointer;
+          display: inline-flex;
           text-decoration: none;
-          line-height: 30px;
+          line-height: 1.4;
+          min-height: 44px;
+          min-width: 44px;
           color: map.get($theme-colors, "nomal-text");
           background: transparent;
           font-size: 15px;
 
           &:hover,
           &.active {
-            color: map.get($theme-colors, "main");
+            color: var(--color-action);
           }
         }
       }
@@ -82,15 +88,16 @@
   button {
     border: none;
     border-radius: var(--radius-control);
-    background: map.get($theme-colors, "main");
+    background: var(--color-action);
     color: #ffffff;
     cursor: pointer;
     font-weight: 700;
+    min-height: 44px;
     padding: 0 14px;
   }
 }
 .product-filter-error {
-  color: #d64545;
+  color: var(--color-danger);
   display: block;
   font-size: 12px;
   margin-top: 8px;
@@ -134,11 +141,15 @@
   justify-content: flex-end;
 
   button {
+    align-items: center;
     background: var(--brand-primary-soft);
     border: 1px solid #c9e8e2;
     border-radius: var(--radius-sm);
-    color: map.get($theme-colors, "main");
+    color: var(--color-action);
     cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    min-height: 44px;
     padding: 8px 10px;
 
     span {
@@ -175,14 +186,14 @@
     background: var(--color-surface);
     color: map.get($theme-colors, "nomal-text");
     cursor: pointer;
-    min-width: 40px;
-    height: 40px;
+    min-width: 44px;
+    height: 44px;
     padding: 0 12px;
 
     &:hover,
     &.active {
-      background: map.get($theme-colors, "main");
-      border-color: map.get($theme-colors, "main");
+      background: var(--color-action);
+      border-color: var(--color-action);
       color: #ffffff;
     }
 
@@ -219,7 +230,7 @@
 @media (max-width: 991px) {
   .product-filter-toggle {
     align-items: center;
-    background: map.get($theme-colors, "main");
+    background: var(--color-action);
     border: 0;
     color: #ffffff;
     cursor: pointer;
@@ -298,6 +309,9 @@
       display: flex;
       font-size: 24px;
       justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0;
     }
   }
 
