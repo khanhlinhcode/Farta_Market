@@ -694,6 +694,8 @@
     "busy": "Một yêu cầu đang được xử lý. Vui lòng thử lại.",
     "title": "Farta Assistant",
     "welcome": "Xin chào! Tôi có thể giúp bạn tìm sản phẩm, kiểm tra giỏ hàng và tra cứu đơn của bạn.",
+    "suggestionsLabel": "Câu hỏi gợi ý",
+    "suggestions": ["Phí giao hàng là bao nhiêu?", "Shop hỗ trợ những phương thức thanh toán nào?", "Khi nào mình được tự hủy đơn hàng?", "Chính sách đổi trả của shop như thế nào?", "Rau củ bảo quản thế nào cho tươi lâu?", "Mình muốn trả tiền qua SePay thì cần gì?"],
     "placeholder": "Nhập câu hỏi...",
     "error": "Xin lỗi, có lỗi xảy ra. Vui lòng thử lại.",
     "unavailable": "Trợ lý AI đang tạm gián đoạn. Vui lòng thử lại sau.",
