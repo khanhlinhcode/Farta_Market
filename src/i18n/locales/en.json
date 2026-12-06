@@ -735,6 +735,8 @@
     "busy": "A request is already being processed. Please try again.",
     "title": "Farta Assistant",
     "welcome": "Hi! I can help you find products, check your cart, and look up your orders.",
+    "suggestionsLabel": "Suggested questions",
+    "suggestions": ["How much is shipping?", "Which payment methods do you support?", "When can I cancel my order?", "What is your return policy?", "How do I keep vegetables fresh longer?", "What do I need to pay with SePay?"],
     "placeholder": "Type your question...",
     "error": "Sorry, something went wrong. Please try again.",
     "unavailable": "The AI assistant is temporarily unavailable. Please try again later.",
