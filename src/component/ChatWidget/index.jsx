@@ -87,6 +87,9 @@ const ChatWidget = () => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [serviceStatus, setServiceStatus] = useState("checking");
   const messagesEndRef = useRef(null);
+  // Starter questions are shown only on a fresh conversation (just the welcome message).
+  const suggestions = t("chat.suggestions", { returnObjects: true });
+  const showSuggestions = Array.isArray(suggestions) && messages.length === 1 && !loading;
   const inputRef = useRef(null);
   const bubbleRef = useRef(null);
   const isOpenRef = useRef(false);
@@ -469,6 +472,22 @@ const ChatWidget = () => {
             )}
             <div ref={messagesEndRef} />
           </div>
+
+          {showSuggestions && (
+            <div className="chat-widget__suggestions" role="group" aria-label={t("chat.suggestionsLabel")}>
+              {suggestions.map((question) => (
+                <button
+                  type="button"
+                  className="chat-widget__suggestion"
+                  data-testid="chat-suggestion"
+                  key={question}
+                  onClick={() => sendMessage(question)}
+                >
+                  {question}
+                </button>
+              ))}
+            </div>
+          )}
 
           <form className="chat-widget__footer" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
             <textarea

@@ -109,6 +109,25 @@ describe("ChatWidget", () => {
     );
   });
 
+  it("offers starter questions on a new chat and sends one when clicked", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse({ status: "online" }));
+    axiosMock.mockResolvedValue({ reply: "Phí giao hàng tiêu chuẩn là 20.000đ." });
+
+    render(<Provider store={store}><ChatWidget /></Provider>);
+    await userEvent.click(screen.getByRole("button", { name: "Farta Assistant" }));
+
+    const chips = screen.getAllByTestId("chat-suggestion");
+    expect(chips.length).toBeGreaterThanOrEqual(4);
+    await userEvent.click(screen.getByRole("button", { name: "Phí giao hàng là bao nhiêu?" }));
+
+    await screen.findByText("Phí giao hàng tiêu chuẩn là 20.000đ.");
+    expect(axiosMock).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ message: "Phí giao hàng là bao nhiêu?" }) })
+    );
+    // Once the conversation has started the starter questions go away.
+    expect(screen.queryAllByTestId("chat-suggestion")).toHaveLength(0);
+  });
+
   it("aborts a slow chat request and allows the UI to recover", async () => {
     const nativeSetTimeout = window.setTimeout.bind(window);
     vi.spyOn(window, "setTimeout").mockImplementation((callback, delay, ...args) => {
