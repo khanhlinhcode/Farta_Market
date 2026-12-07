@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: khanhlinhcode/BE_Farta-Market-
-          ref: 4af1d2f9344b3254688685ccfdcdf8dd85b57f7b
+          ref: eedc5c6da3c036ea10109896bbb9d466a7d46036
           path: SVC01072023BE/SVC01072023BE
           persist-credentials: false
 
